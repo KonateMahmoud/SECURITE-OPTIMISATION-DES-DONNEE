@@ -9,7 +9,6 @@
 <style>
   :root{
     --blueprint-deep:#101A2E;
-    --blueprint:#1B3E63;
     --blueprint-line:rgba(255,255,255,0.09);
     --paper:#F6F2E7;
     --paper-line:#E4DCC8;
@@ -36,7 +35,7 @@
     background:
       linear-gradient(var(--blueprint-line) 1px, transparent 1px) 0 0/40px 40px,
       linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px) 0 0/40px 40px,
-      radial-gradient(ellipse at 15% -10%, #23345c 0%, var(--blueprint-deep) 55%);
+      radial-gradient(ellipse at 20% -10%, #23345c 0%, var(--blueprint-deep) 55%);
     color:#F2F5F8; padding:64px 24px 56px; overflow:hidden;
   }
   .hero::after{ content:""; position:absolute; inset:0; background:linear-gradient(var(--blueprint-deep) 0%, transparent 12%, transparent 88%, var(--blueprint-deep) 100%); pointer-events:none; }
@@ -51,14 +50,14 @@
   .toc a{ font-family:'IBM Plex Mono',monospace; font-size:.76rem; color:#DCE7F1; text-decoration:none; border:1px solid #3E6690; padding:8px 14px; border-radius:2px; transition:background .15s, border-color .15s; }
   .toc a:hover{ background:#1F4468; border-color:#6E9DC6; }
 
-  .summaries{ max-width:960px; margin:0 auto; padding:56px 24px 20px; }
-  .section-head{ margin-bottom:34px; }
-  .section-head .label{ color:var(--copper); font-size:.72rem; }
-  .section-head h2{ font-size:1.7rem; margin:6px 0 0; }
+  .unit{ max-width:960px; margin:0 auto; padding:48px 24px 8px; }
+  .unit:first-of-type{ padding-top:56px; }
+  .unit-tag{ display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+  .unit-tag .num{ font-family:'IBM Plex Mono',monospace; font-size:.75rem; color:var(--unit-color); border:1px solid var(--unit-color); padding:5px 10px; border-radius:2px; }
+  .unit-tag .part{ font-family:'IBM Plex Mono',monospace; font-size:.68rem; color:var(--ink-soft); letter-spacing:.1em; text-transform:uppercase; }
 
-  .fiche{ position:relative; background:#FFFDF8; border:1px solid var(--paper-line); border-left:4px solid var(--unit-color, var(--copper)); padding:26px 28px 26px 26px; margin-bottom:22px; border-radius:2px; }
-  .fiche .fiche-num{ font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--unit-color, var(--copper)); letter-spacing:.06em; margin-bottom:6px; display:block; }
-  .fiche h3{ font-size:1.28rem; margin:0 0 16px; color:var(--ink); }
+  .fiche{ position:relative; background:#FFFDF8; border:1px solid var(--paper-line); border-left:4px solid var(--unit-color, var(--copper)); padding:26px 28px 26px 26px; margin-bottom:20px; border-radius:2px; }
+  .fiche h3{ font-size:1.3rem; margin:0 0 16px; color:var(--ink); }
   .fiche ul{ margin:0; padding-left:20px; }
   .fiche li{ margin-bottom:9px; }
   .fiche li:last-child{ margin-bottom:0; }
@@ -66,30 +65,27 @@
   .fiche .sub-list{ margin-top:6px; padding-left:18px; list-style:circle; }
   .fiche .sub-list li{ margin-bottom:5px; font-size:.97rem; color:var(--ink-soft); }
   .fiche code{ background:#F0ECDD; padding:1px 6px; border-radius:3px; font-family:'IBM Plex Mono',monospace; font-size:.85em; }
+  .fiche pre{ background:#20242C; color:#E8E3D5; padding:14px 16px; border-radius:4px; overflow-x:auto; font-family:'IBM Plex Mono',monospace; font-size:.82rem; margin:10px 0 0; }
 
-  .quiz-section{ max-width:960px; margin:0 auto; padding:36px 24px 70px; }
-  .quiz-sheet{ background:#FFFDF8; border:1px solid var(--paper-line); border-radius:3px; padding:0; margin-bottom:44px; position:relative; }
-  .quiz-sheet::before, .quiz-sheet::after{ content:""; position:absolute; width:16px; height:16px; border-color:var(--unit-color); border-style:solid; }
-  .quiz-sheet::before{ top:-1px; left:-1px; border-width:2px 0 0 2px; }
-  .quiz-sheet::after{ bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
+  /* ---- Compact quiz card : one question at a time ---- */
+  .quiz-card{ background:#FFFDF8; border:1px solid var(--paper-line); border-radius:3px; padding:0; margin-bottom:16px; position:relative; }
+  .quiz-card::before, .quiz-card::after{ content:""; position:absolute; width:16px; height:16px; border-color:var(--unit-color); border-style:solid; z-index:2; }
+  .quiz-card::before{ top:-1px; left:-1px; border-width:2px 0 0 2px; }
+  .quiz-card::after{ bottom:-1px; right:-1px; border-width:0 2px 2px 0; }
 
-  .quiz-header{ display:flex; justify-content:space-between; align-items:center; padding:22px 26px; border-bottom:1px dashed var(--paper-line); background:linear-gradient(180deg, #FFFDF8, #FBF7EE); flex-wrap:wrap; gap:10px;}
-  .quiz-header h3{ margin:0; font-size:1.25rem; }
-  .quiz-header .label{ font-size:.68rem; color:var(--unit-color); margin-bottom:4px; display:block; }
-  .score-badge{ font-family:'IBM Plex Mono',monospace; font-size:.78rem; border:1px solid var(--unit-color); color:var(--unit-color); padding:7px 12px; border-radius:2px; white-space:nowrap; background:#fff; }
-  .quiz-actions{ padding:16px 26px 0; display:flex; gap:10px; flex-wrap:wrap; }
-  .btn{ font-family:'IBM Plex Mono',monospace; font-size:.74rem; border:1px solid var(--ink); background:var(--ink); color:#F6F2E7; padding:9px 16px; border-radius:2px; cursor:pointer; letter-spacing:.03em; }
-  .btn.ghost{ background:transparent; color:var(--ink); }
-  .btn:hover{ opacity:.85; }
+  .quiz-top{ display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px dashed var(--paper-line); background:linear-gradient(180deg, #FFFDF8, #FBF7EE); flex-wrap:wrap; gap:8px; }
+  .quiz-top .label{ font-size:.7rem; color:var(--unit-color); }
+  .score-pill{ font-family:'IBM Plex Mono',monospace; font-size:.76rem; border:1px solid var(--unit-color); color:var(--unit-color); padding:6px 11px; border-radius:2px; white-space:nowrap; background:#fff; }
 
-  .questions{ padding:10px 26px 26px; }
-  .q-card{ padding:18px 0; border-bottom:1px solid var(--paper-line); }
-  .q-card:last-child{ border-bottom:none; }
-  .q-top{ display:flex; gap:10px; margin-bottom:10px; align-items:baseline;}
-  .q-index{ font-family:'IBM Plex Mono',monospace; color:var(--unit-color); font-size:.85rem; min-width:26px; }
-  .q-text{ font-weight:600; font-family:'Space Grotesk',sans-serif; font-size:1rem; }
-  .options{ display:grid; gap:8px; padding-left:36px; }
-  .opt{ display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid var(--paper-line); border-radius:2px; cursor:pointer; font-size:.95rem; background:#fff; transition:background .12s, border-color .12s; }
+  .progress-row{ display:flex; align-items:center; gap:10px; padding:14px 24px 0; }
+  .progress-track{ flex:1; height:5px; background:var(--paper-line); border-radius:3px; overflow:hidden; }
+  .progress-fill{ height:100%; background:var(--unit-color); width:0%; transition:width .25s ease; }
+  .progress-label{ font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--ink-soft); white-space:nowrap; }
+
+  .quiz-body{ padding:18px 24px 26px; }
+  .q-text{ font-weight:600; font-family:'Space Grotesk',sans-serif; font-size:1.05rem; margin:2px 0 16px; }
+  .options{ display:grid; gap:8px; }
+  .opt{ display:flex; align-items:center; gap:10px; padding:11px 13px; border:1px solid var(--paper-line); border-radius:2px; cursor:pointer; font-size:.95rem; background:#fff; transition:background .12s, border-color .12s; }
   .opt:hover{ border-color:var(--unit-color); }
   .opt .letter{ font-family:'IBM Plex Mono',monospace; font-size:.75rem; width:20px; height:20px; border-radius:50%; border:1px solid var(--ink-soft); display:flex; align-items:center; justify-content:center; flex:none; color:var(--ink-soft); }
   .opt.correct{ background:var(--good-bg); border-color:var(--good); color:#20402D; }
@@ -99,16 +95,30 @@
   .opt.disabled{ cursor:default; }
   .opt.dim{ opacity:.55; }
 
-  .explanation{ margin:10px 0 0 36px; padding:10px 14px; background:#F2EEE1; border-left:3px solid var(--unit-color); font-size:.9rem; color:var(--ink-soft); display:none; border-radius:2px; }
+  .explanation{ margin-top:12px; padding:10px 14px; background:#F2EEE1; border-left:3px solid var(--unit-color); font-size:.88rem; color:var(--ink-soft); display:none; border-radius:2px; }
   .explanation.show{ display:block; }
   .explanation b{ color:var(--ink); }
+
+  .quiz-nav{ display:flex; justify-content:flex-end; margin-top:16px; }
+  .btn{ font-family:'IBM Plex Mono',monospace; font-size:.74rem; border:1px solid var(--ink); background:var(--ink); color:#F6F2E7; padding:9px 18px; border-radius:2px; cursor:pointer; letter-spacing:.03em; }
+  .btn:disabled{ opacity:.35; cursor:not-allowed; }
+  .btn.ghost{ background:transparent; color:var(--ink); }
+  .btn:not(:disabled):hover{ opacity:.85; }
+
+  .results{ text-align:center; padding:10px 10px 6px; }
+  .results .big-score{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:2.6rem; color:var(--unit-color); line-height:1; margin-bottom:4px; }
+  .results .big-score span{ font-size:1.1rem; color:var(--ink-soft); font-weight:600; }
+  .results p{ color:var(--ink-soft); font-size:.9rem; margin:6px 0 18px; }
+  .restart-btn{ background:transparent; border:1px solid var(--unit-color); color:var(--unit-color); font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:.78rem; padding:10px 20px; border-radius:2px; cursor:pointer; }
+  .restart-btn:hover{ background:var(--unit-color); color:#fff; }
+
+  hr.sep{ border:none; border-top:1px dashed var(--paper-line); max-width:960px; margin:40px auto; }
 
   footer{ text-align:center; padding:30px 24px 50px; font-family:'IBM Plex Mono',monospace; font-size:.72rem; color:var(--ink-soft); }
 
   @media (max-width:600px){
-    .options{ padding-left:0; }
-    .explanation{ margin-left:0; }
     .fiche{ padding:20px 18px; }
+    .quiz-top, .progress-row, .quiz-body{ padding-left:16px; padding-right:16px; }
   }
 </style>
 </head>
@@ -118,30 +128,27 @@
   <div class="hero-inner">
     <div class="eyebrow">FICHE DE RÉVISION — SÉCURITÉ & OPTIMISATION DES DONNÉES</div>
     <h1>Compression &amp; Cryptographie</h1>
-    <p class="sub">Quatre séquences, de la compression sans perte aux outils cryptographiques modernes, condensées en résumés puis testées par 80 questions à correction automatique.</p>
+    <p class="sub">Quatre séquences, de la compression sans perte aux outils cryptographiques modernes. Chaque résumé est suivi de son quiz, une question à la fois.</p>
     <div class="hero-meta">
       <span><b>4</b> séquences</span>
       <span><b>80</b> questions</span>
       <span><b>QCM</b> auto-corrigé</span>
     </div>
     <div class="toc">
-      <a href="#resumes">↓ Résumés</a>
-      <a href="#quiz-1">Quiz Séq. 1</a>
-      <a href="#quiz-2">Quiz Séq. 2</a>
-      <a href="#quiz-3">Quiz Séq. 3</a>
-      <a href="#quiz-4">Quiz Séq. 4</a>
+      <a href="#seq-1">Séquence 1</a>
+      <a href="#seq-2">Séquence 2</a>
+      <a href="#seq-3">Séquence 3</a>
+      <a href="#seq-4">Séquence 4</a>
     </div>
   </div>
 </div>
 
-<div class="summaries" id="resumes">
-  <div class="section-head">
-    <span class="label">Partie 1</span>
-    <h2>Résumés des séquences</h2>
+<div class="unit" id="seq-1" style="--unit-color:var(--unit1)">
+  <div class="unit-tag">
+    <span class="num">SÉQUENCE 01</span>
+    <span class="part">Résumé + Quiz</span>
   </div>
-
-  <div class="fiche" style="--unit-color:var(--unit1)">
-    <span class="fiche-num">SÉQUENCE 01</span>
+  <div class="fiche">
     <h3>Compression sans perte</h3>
     <ul>
       <li><b>Compression :</b> réduire la taille des données pour optimiser stockage et transmission.</li>
@@ -156,11 +163,29 @@
         </ul>
       </li>
       <li><b>Applications :</b> formats ZIP, PNG, BMP, TIFF, etc.</li>
-    </ul>
+  </ul>
   </div>
+  <div class="quiz-card" data-quiz="q1">
+    <div class="quiz-top">
+      <span class="label">Quiz — SÉQUENCE 01</span>
+      <div class="score-pill" data-score>Score : 0/20</div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" data-fill></div></div>
+      <div class="progress-label" data-label>1 / 20</div>
+    </div>
+    <div class="quiz-body" data-body></div>
+  </div>
+</div>
 
-  <div class="fiche" style="--unit-color:var(--unit2)">
-    <span class="fiche-num">SÉQUENCE 02</span>
+<hr class="sep">
+
+<div class="unit" id="seq-2" style="--unit-color:var(--unit2)">
+  <div class="unit-tag">
+    <span class="num">SÉQUENCE 02</span>
+    <span class="part">Résumé + Quiz</span>
+  </div>
+  <div class="fiche">
     <h3>Compression avec perte</h3>
     <ul>
       <li><b>Principe :</b> éliminer les données redondantes ou imperceptibles pour l'œil/l'oreille.</li>
@@ -174,11 +199,29 @@
       </li>
       <li><b>Évaluation qualité :</b> MSE, SNR, PSNR.</li>
       <li><b>Formats modernes :</b> WebP (Google), plus efficace que JPEG/PNG/GIF.</li>
-    </ul>
+  </ul>
   </div>
+  <div class="quiz-card" data-quiz="q2">
+    <div class="quiz-top">
+      <span class="label">Quiz — SÉQUENCE 02</span>
+      <div class="score-pill" data-score>Score : 0/20</div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" data-fill></div></div>
+      <div class="progress-label" data-label>1 / 20</div>
+    </div>
+    <div class="quiz-body" data-body></div>
+  </div>
+</div>
 
-  <div class="fiche" style="--unit-color:var(--unit3)">
-    <span class="fiche-num">SÉQUENCE 03</span>
+<hr class="sep">
+
+<div class="unit" id="seq-3" style="--unit-color:var(--unit3)">
+  <div class="unit-tag">
+    <span class="num">SÉQUENCE 03</span>
+    <span class="part">Résumé + Quiz</span>
+  </div>
+  <div class="fiche">
     <h3>Introduction à la cryptographie</h3>
     <ul>
       <li><b>Objectifs sécurité :</b> confidentialité, intégrité, disponibilité, non-répudiation, imputabilité.</li>
@@ -193,11 +236,29 @@
       <li><b>Méthodes modernes :</b> DES, 3DES, AES, Blowfish, RC4, IDEA.</li>
       <li><b>Modes de chiffrement :</b> ECB, CBC, OFB, CTR.</li>
       <li><b>Cryptographie du futur :</b> cryptographie quantique.</li>
-    </ul>
+  </ul>
   </div>
+  <div class="quiz-card" data-quiz="q3">
+    <div class="quiz-top">
+      <span class="label">Quiz — SÉQUENCE 03</span>
+      <div class="score-pill" data-score>Score : 0/20</div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" data-fill></div></div>
+      <div class="progress-label" data-label>1 / 20</div>
+    </div>
+    <div class="quiz-body" data-body></div>
+  </div>
+</div>
 
-  <div class="fiche" style="--unit-color:var(--unit4)">
-    <span class="fiche-num">SÉQUENCE 04</span>
+<hr class="sep">
+
+<div class="unit" id="seq-4" style="--unit-color:var(--unit4)">
+  <div class="unit-tag">
+    <span class="num">SÉQUENCE 04</span>
+    <span class="part">Résumé + Quiz</span>
+  </div>
+  <div class="fiche">
     <h3>Outils et applications de la cryptographie</h3>
     <ul>
       <li><b>Applications web/mobiles :</b> messagerie, e-commerce, téléphonie, Bluetooth, Wi-Fi.</li>
@@ -210,247 +271,117 @@
       </li>
       <li><b>Protocoles de sécurité :</b> SSL/TLS, SSH, IPsec, PPTP, L2TP, VPN.</li>
       <li><b>Certificats :</b> garantissent l'identité via autorités de certification (CA).</li>
-    </ul>
+  </ul>
+  </div>
+  <div class="quiz-card" data-quiz="q4">
+    <div class="quiz-top">
+      <span class="label">Quiz — SÉQUENCE 04</span>
+      <div class="score-pill" data-score>Score : 0/20</div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-track"><div class="progress-fill" data-fill></div></div>
+      <div class="progress-label" data-label>1 / 20</div>
+    </div>
+    <div class="quiz-body" data-body></div>
   </div>
 </div>
 
-<div class="quiz-section" id="quiz-1">
-  <div class="section-head">
-    <span class="label">Partie 2</span>
-    <h2>Quiz interactifs — 20 questions par séquence</h2>
-  </div>
-  <div class="quiz-sheet" style="--unit-color:var(--unit1)" data-quiz="q1">
-    <div class="quiz-header">
-      <div><span class="label">Séquence 01</span><h3>Compression sans perte</h3></div>
-      <div class="score-badge" data-score>0 / 20</div>
-    </div>
-    <div class="quiz-actions">
-      <button class="btn" data-action="reveal-all">Tout corriger</button>
-      <button class="btn ghost" data-action="reset">Réinitialiser</button>
-    </div>
-    <div class="questions" data-questions></div>
-  </div>
-</div>
-
-<div class="quiz-section" id="quiz-2" style="padding-top:0">
-  <div class="quiz-sheet" style="--unit-color:var(--unit2)" data-quiz="q2">
-    <div class="quiz-header">
-      <div><span class="label">Séquence 02</span><h3>Compression avec perte</h3></div>
-      <div class="score-badge" data-score>0 / 20</div>
-    </div>
-    <div class="quiz-actions">
-      <button class="btn" data-action="reveal-all">Tout corriger</button>
-      <button class="btn ghost" data-action="reset">Réinitialiser</button>
-    </div>
-    <div class="questions" data-questions></div>
-  </div>
-</div>
-
-<div class="quiz-section" id="quiz-3" style="padding-top:0">
-  <div class="quiz-sheet" style="--unit-color:var(--unit3)" data-quiz="q3">
-    <div class="quiz-header">
-      <div><span class="label">Séquence 03</span><h3>Introduction à la cryptographie</h3></div>
-      <div class="score-badge" data-score>0 / 20</div>
-    </div>
-    <div class="quiz-actions">
-      <button class="btn" data-action="reveal-all">Tout corriger</button>
-      <button class="btn ghost" data-action="reset">Réinitialiser</button>
-    </div>
-    <div class="questions" data-questions></div>
-  </div>
-</div>
-
-<div class="quiz-section" id="quiz-4" style="padding-top:0">
-  <div class="quiz-sheet" style="--unit-color:var(--unit4)" data-quiz="q4">
-    <div class="quiz-header">
-      <div><span class="label">Séquence 04</span><h3>Outils et applications de la cryptographie</h3></div>
-      <div class="score-badge" data-score>0 / 20</div>
-    </div>
-    <div class="quiz-actions">
-      <button class="btn" data-action="reveal-all">Tout corriger</button>
-      <button class="btn ghost" data-action="reset">Réinitialiser</button>
-    </div>
-    <div class="questions" data-questions></div>
-  </div>
-</div>
-
-<footer>FICHE DE RÉVISION — COMPRESSION &amp; CRYPTOGRAPHIE · GÉNÉRÉ POUR RÉVISION PERSONNELLE</footer>
+<footer>FICHE DE RÉVISION — COMPRESSION &amp; CRYPTOGRAPHIE · POUR RÉVISION PERSONNELLE</footer>
 
 <script>
-const DATA = {
-  q1: [
-    {q:"La compression sans perte permet :", o:["Une perte d'information","Une reconstitution exacte","Une altération du signal","Une suppression des données"], c:1, e:"Le fichier décompressé est strictement identique à l'original."},
-    {q:"Exemple d'algorithme sans perte :", o:["JPEG","Huffman","MP3","MPEG"], c:1, e:"Huffman attribue des codes courts aux symboles fréquents, sans perte d'information."},
-    {q:"L'objectif principal de la compression est :", o:["Réduire la taille des données","Augmenter la taille des données","Chiffrer les données","Supprimer les données"], c:0, e:"La compression optimise le stockage et la transmission des données."},
-    {q:"La compression sans perte est adaptée :", o:["Aux textes et données nécessitant une reconstitution exacte","Uniquement aux vidéos","Uniquement à l'audio compressé","Uniquement aux images JPEG"], c:0, e:"Toute perte serait inacceptable pour du texte ou des données critiques."},
-    {q:"La compression avec perte est plutôt utilisée pour :", o:["Les données multimédias","Les fichiers texte","Les fichiers exécutables","Les bases de données"], c:0, e:"L'image, l'audio et la vidéo tolèrent une perte imperceptible."},
-    {q:"Le taux de compression mesure :", o:["Le rapport entre la taille compressée et la taille originale","La vitesse de compression","Le nombre de fichiers compressés","La qualité de l'image"], c:0, e:"Il exprime dans quelle proportion la taille des données a été réduite."},
-    {q:"Le gain de compression exprime :", o:["La réduction de taille obtenue grâce à la compression","La perte de qualité","Le temps de traitement","Le nombre d'algorithmes utilisés"], c:0, e:"Il quantifie l'espace économisé par rapport à la taille d'origine."},
-    {q:"L'algorithme de Shannon-Fano repose sur :", o:["L'attribution de codes de longueur variable selon la fréquence des symboles","Le chiffrement des données","La recherche de motifs répétés uniquement","La transformation en ondelettes"], c:0, e:"Les symboles fréquents reçoivent des codes plus courts que les symboles rares."},
-    {q:"L'algorithme de Huffman construit :", o:["Un arbre binaire optimal selon la fréquence des symboles","Une table de hachage","Un dictionnaire de motifs uniquement","Une matrice de quantification"], c:0, e:"Cet arbre permet d'attribuer les codes les plus courts aux symboles les plus fréquents."},
-    {q:"Le codage RLE (Run-Length Encoding) est efficace pour :", o:["Les données contenant de longues suites de valeurs répétées","Les données totalement aléatoires","Les vidéos haute définition","Les fichiers chiffrés"], c:0, e:"RLE remplace une suite répétée par sa valeur et son nombre d'occurrences."},
-    {q:"LZ77 repose sur :", o:["Une fenêtre glissante recherchant des répétitions dans les données déjà lues","Un arbre binaire de fréquences","Une transformée en cosinus discrète","Un chiffrement par bloc"], c:0, e:"LZ77 remplace les séquences répétées par une référence à leur occurrence précédente."},
-    {q:"LZ78 se distingue de LZ77 par :", o:["La construction d'un dictionnaire de motifs rencontrés","L'utilisation exclusive du texte","L'absence totale de dictionnaire","Une compression avec perte"], c:0, e:"LZ78 construit progressivement un dictionnaire au lieu d'utiliser une fenêtre glissante."},
-    {q:"LZW est une évolution de :", o:["LZ78","Huffman","La DCT","Le RLE"], c:0, e:"LZW optimise le principe du dictionnaire introduit par LZ78."},
-    {q:"Le format ZIP utilise principalement :", o:["Des algorithmes de compression sans perte","Des algorithmes de compression avec perte uniquement","Un chiffrement symétrique obligatoire","La transformée en ondelettes"], c:0, e:"ZIP repose sur des algorithmes comme DEFLATE, combinant LZ77 et Huffman."},
-    {q:"Le format PNG est un format d'image :", o:["Compressé sans perte","Compressé avec perte","Non compressé","Réservé à la vidéo"], c:0, e:"PNG conserve toutes les données originales de l'image."},
-    {q:"Le format BMP est généralement :", o:["Non compressé ou très peu compressé","Fortement compressé avec perte","Un format audio","Un format vidéo"], c:0, e:"BMP stocke les pixels de façon quasi brute, avec peu ou pas de compression."},
-    {q:"Le format TIFF peut utiliser :", o:["Une compression sans perte comme LZW","Uniquement une compression avec perte","Uniquement le format MP3","Uniquement le format ZIP"], c:0, e:"TIFF prend en charge plusieurs méthodes de compression sans perte, dont LZW."},
-    {q:"Un fichier compressé sans perte, une fois décompressé, est :", o:["Identique à l'original","Légèrement différent","De moins bonne qualité","Plus volumineux que l'original"], c:0, e:"C'est la définition même de la compression sans perte."},
-    {q:"La compression sans perte convient particulièrement :", o:["Aux fichiers texte et exécutables où toute perte est inacceptable","Aux flux vidéo haute définition uniquement","Aux fichiers audio compressés uniquement","Aux images fortement dégradées"], c:0, e:"Ces types de fichiers exigent une reconstitution parfaitement fidèle."},
-    {q:"Le quotient de compression correspond généralement à :", o:["La taille originale divisée par la taille compressée","La taille compressée divisée par le temps de traitement","Le nombre d'algorithmes combinés","La qualité visuelle obtenue"], c:0, e:"Il indique combien de fois la taille des données a été réduite."}
-  ],
-  q2: [
-    {q:"La compression avec perte est :", o:["Réversible","Irréversible","Symétrique","Sans redondance"], c:1, e:"Les données éliminées lors de la compression ne peuvent pas être restituées."},
-    {q:"La DCT est utilisée dans :", o:["JPEG","PNG","ZIP","RAR"], c:0, e:"La transformée en cosinus discrète est au cœur de la compression JPEG."},
-    {q:"La compression avec perte élimine :", o:["Les données redondantes ou imperceptibles","Toutes les données de l'image","Uniquement les métadonnées","Les données chiffrées"], c:0, e:"Elle supprime ce que l'œil ou l'oreille humaine ne perçoit pas facilement."},
-    {q:"Le format MP3 est utilisé pour :", o:["La compression audio avec perte","La compression vidéo","La compression de texte","La compression sans perte d'image"], c:0, e:"MP3 réduit la taille des fichiers audio en supprimant des informations peu perceptibles."},
-    {q:"Le format MPEG est utilisé pour :", o:["La compression vidéo avec perte","La compression audio sans perte","La compression de texte","Le chiffrement de données"], c:0, e:"MPEG est un standard de compression pour la vidéo et l'audio associé."},
-    {q:"H.264 est un standard de :", o:["Compression vidéo","Compression audio","Compression de texte","Chiffrement"], c:0, e:"H.264 est largement utilisé pour la compression vidéo avec perte."},
-    {q:"JPEG2000 utilise principalement :", o:["La transformée en ondelettes discrète (DWT)","La transformée en cosinus discrète (DCT)","Le codage RLE","L'algorithme LZW"], c:0, e:"JPEG2000 se distingue de JPEG classique par l'usage de la DWT."},
-    {q:"La transformée en ondelettes discrète (DWT) est utilisée dans :", o:["JPEG2000","JPEG classique","ZIP","MP3 uniquement"], c:0, e:"C'est la technique de transformation centrale de JPEG2000."},
-    {q:"La quantification scalaire traite :", o:["Chaque valeur individuellement","Des groupes de valeurs ensemble","Uniquement les couleurs","Uniquement le son"], c:0, e:"Chaque coefficient est quantifié séparément des autres."},
-    {q:"La quantification vectorielle traite :", o:["Des groupes de valeurs (vecteurs) ensemble","Chaque valeur individuellement","Uniquement le texte","Uniquement les métadonnées"], c:0, e:"Elle regroupe plusieurs valeurs pour les quantifier collectivement."},
-    {q:"Le MSE (Mean Square Error) mesure :", o:["L'erreur quadratique moyenne entre l'original et la version compressée","Le taux de compression","La vitesse de traitement","Le nombre de couleurs utilisées"], c:0, e:"Il quantifie la différence moyenne entre les deux signaux."},
-    {q:"Le SNR évalue :", o:["Le rapport signal sur bruit","Le taux de compression","La taille du fichier","Le format d'image"], c:0, e:"Il compare la puissance du signal utile à celle du bruit introduit."},
-    {q:"Le PSNR est utilisé pour :", o:["Évaluer la qualité d'une image après compression","Mesurer la vitesse de compression","Chiffrer une image","Convertir un format audio"], c:0, e:"C'est une mesure très courante de qualité en traitement d'image."},
-    {q:"Un PSNR élevé indique généralement :", o:["Une meilleure qualité de reconstruction","Une compression plus rapide","Un fichier plus volumineux","Une perte de couleur"], c:0, e:"Plus le PSNR est élevé, plus l'image compressée est proche de l'originale."},
-    {q:"Le format WebP a été développé par :", o:["Google","Microsoft","Adobe","Apple"], c:0, e:"WebP est un format d'image moderne créé par Google."},
-    {q:"Le format WebP est généralement :", o:["Plus efficace que JPEG, PNG et GIF","Moins efficace que le BMP","Réservé à l'audio","Un format sans image possible"], c:0, e:"WebP offre un meilleur taux de compression pour une qualité comparable."},
-    {q:"La compression avec perte est adaptée :", o:["Aux contenus multimédias où une perte imperceptible est acceptable","Aux fichiers texte critiques","Aux bases de données financières","Aux fichiers exécutables"], c:0, e:"Elle exploite les limites de perception humaine sur l'image et le son."},
-    {q:"Une image fortement compressée avec perte peut présenter :", o:["Des artefacts visibles","Une taille plus grande que l'originale","Une qualité identique à l'originale","Un chiffrement renforcé"], c:0, e:"Un taux de compression trop élevé dégrade visiblement la qualité."},
-    {q:"Le principe de la compression avec perte repose sur :", o:["Les limites de perception humaine (vue, ouïe)","La duplication des données","Le chiffrement des fichiers","L'augmentation de la résolution"], c:0, e:"Elle supprime ce que l'humain ne perçoit pas ou peu."},
-    {q:"Parmi ces formats, lequel utilise la compression avec perte ?", o:["JPEG","PNG","ZIP","TIFF"], c:0, e:"JPEG applique une compression avec perte contrairement à PNG, ZIP ou TIFF classiques."}
-  ],
-  q3: [
-    {q:"La cryptographie symétrique utilise :", o:["Deux clés distinctes","Une clé partagée","Une clé publique","Une clé privée"], c:1, e:"La même clé sert au chiffrement et au déchiffrement."},
-    {q:"Exemple de chiffre classique :", o:["RSA","César","AES","SHA-256"], c:1, e:"Le chiffre de César est l'un des plus anciens systèmes de chiffrement par décalage."},
-    {q:"La confidentialité vise à :", o:["Protéger l'information contre un accès non autorisé","Garantir la disponibilité du service","Garantir la rapidité du réseau","Empêcher toute panne"], c:0, e:"C'est l'un des objectifs fondamentaux de la sécurité de l'information."},
-    {q:"L'intégrité en cryptographie garantit :", o:["Que les données n'ont pas été modifiées","Que les données sont invisibles","Que les données sont dupliquées","Que les données sont compressées"], c:0, e:"Elle assure que l'information reçue correspond exactement à l'information envoyée."},
-    {q:"La non-répudiation garantit :", o:["Qu'un émetteur ne peut nier avoir envoyé un message","Que le message est chiffré deux fois","Que le message est compressé","Que le message est anonyme"], c:0, e:"Elle empêche l'émetteur de nier être à l'origine d'un message ou d'une action."},
-    {q:"La cryptanalyse consiste à :", o:["Étudier et casser les systèmes de chiffrement","Créer des algorithmes de compression","Concevoir des interfaces sécurisées","Gérer les certificats numériques"], c:0, e:"C'est la discipline qui analyse la solidité des systèmes cryptographiques."},
-    {q:"La stéganographie consiste à :", o:["Dissimuler l'existence même d'un message","Chiffrer un message visible","Compresser une image","Signer électroniquement un document"], c:0, e:"Contrairement au chiffrement, elle cache le fait même qu'un message existe."},
-    {q:"Le tatouage numérique (watermarking) sert à :", o:["Protéger la propriété ou l'authenticité d'un contenu","Compresser une vidéo","Chiffrer un mot de passe","Créer un VPN"], c:0, e:"Il insère une marque discrète permettant d'identifier l'origine d'un contenu."},
-    {q:"La cryptographie asymétrique utilise :", o:["Une paire de clés publique/privée","Une seule clé secrète partagée","Aucune clé","Une clé de session uniquement"], c:0, e:"Chaque utilisateur dispose d'une clé publique et d'une clé privée associée."},
-    {q:"RSA est un algorithme de type :", o:["Asymétrique","Symétrique","De compression","De hachage uniquement"], c:0, e:"RSA repose sur une paire de clés publique et privée."},
-    {q:"Le principal inconvénient de la cryptographie symétrique est :", o:["La difficulté d'échanger la clé de manière sécurisée","Sa lenteur excessive","Son incompatibilité avec le chiffrement de fichiers","L'absence d'algorithmes disponibles"], c:0, e:"Les deux parties doivent partager la même clé secrète sans qu'elle soit interceptée."},
-    {q:"Le chiffre de Vigenère est basé sur :", o:["Une clé répétée appliquée par décalage successif","Une transformée en ondelettes","Une paire de clés publique/privée","Un hachage à sens unique"], c:0, e:"Vigenère applique plusieurs décalages de César selon une clé répétée."},
-    {q:"Le chiffre de Vernam (One Time Pad) est considéré comme :", o:["Théoriquement incassable si la clé est aussi longue que le message et utilisée une seule fois","Toujours faible face à la cryptanalyse","Identique au chiffre de César","Un algorithme de compression"], c:0, e:"Sous ces conditions strictes, il offre une sécurité parfaite démontrée mathématiquement."},
-    {q:"Le chiffrement par transposition consiste à :", o:["Réorganiser l'ordre des caractères sans les modifier","Remplacer chaque lettre par une autre","Compresser le message","Ajouter une signature numérique"], c:0, e:"Les caractères restent identiques, seul leur ordre change."},
-    {q:"AES est un algorithme de chiffrement :", o:["Symétrique moderne","Asymétrique","De hachage","De compression"], c:0, e:"AES (Advanced Encryption Standard) est un standard de chiffrement symétrique très répandu."},
-    {q:"DES a été remplacé progressivement par :", o:["AES","RSA","MD5","PGP"], c:0, e:"AES a succédé à DES en offrant un niveau de sécurité supérieur."},
-    {q:"Le mode ECB (Electronic Codebook) présente l'inconvénient :", o:["De chiffrer des blocs identiques de façon identique","D'être plus lent que le mode CBC","De ne jamais pouvoir être utilisé","De nécessiter une clé publique"], c:0, e:"Deux blocs de texte clair identiques produisent le même bloc chiffré, ce qui peut révéler des motifs."},
-    {q:"Le mode CBC améliore la sécurité en :", o:["Chaînant chaque bloc chiffré au précédent","Supprimant le besoin de clé","Compressant les données avant chiffrement","Générant une signature électronique"], c:0, e:"Chaque bloc dépend du précédent, ce qui évite la répétition de motifs identiques."},
-    {q:"Le mode CTR transforme un chiffrement par bloc en :", o:["Chiffrement de flux","Fonction de hachage","Algorithme de compression","Protocole VPN"], c:0, e:"Le mode CTR permet de chiffrer les données comme un flux continu."},
-    {q:"La cryptographie quantique est envisagée comme :", o:["Une évolution future de la sécurité cryptographique","Une méthode de compression avancée","Un protocole VPN classique","Une fonction de hachage actuelle"], c:0, e:"Elle exploite les principes de la physique quantique pour renforcer la sécurité future."}
-  ],
-  q4: [
-    {q:"Une fonction de hachage est :", o:["Réversible","Irréversible","Symétrique","Asymétrique"], c:1, e:"Il est impossible de retrouver le message original à partir de l'empreinte générée."},
-    {q:"Exemple de protocole de sécurité au niveau transport :", o:["SSL/TLS","IPsec","PPTP","L2TP"], c:0, e:"SSL/TLS sécurise les échanges au niveau de la couche transport."},
-    {q:"MD5 est un exemple de :", o:["Fonction de hachage","Algorithme de compression","Protocole VPN","Certificat numérique"], c:0, e:"MD5 génère une empreinte fixe à partir de données de taille variable."},
-    {q:"SHA-256 fait partie de la famille :", o:["SHA-2","SHA-1","MD5","AES"], c:0, e:"SHA-256 est l'un des algorithmes de la famille SHA-2."},
-    {q:"Une signature électronique permet :", o:["De garantir l'authenticité et l'intégrité d'un message","De compresser un fichier","De masquer un message","De créer un VPN"], c:0, e:"Elle prouve l'origine du message et qu'il n'a pas été altéré."},
-    {q:"RSA peut être utilisé pour :", o:["Le chiffrement et la signature électronique","Uniquement la compression","Uniquement le hachage","Uniquement les VPN"], c:0, e:"RSA sert à la fois au chiffrement asymétrique et à la signature de documents."},
-    {q:"Un certificat numérique X.509 contient notamment :", o:["La clé publique et l'identité du détenteur","Le mot de passe de l'utilisateur","Le code source de l'application","La clé privée en clair"], c:0, e:"Le certificat associe une identité vérifiée à une clé publique."},
-    {q:"La PKI (Public Key Infrastructure) sert à :", o:["Gérer les certificats et les clés publiques","Compresser les fichiers","Chiffrer le trafic Wi-Fi uniquement","Remplacer les fonctions de hachage"], c:0, e:"La PKI encadre la création, la distribution et la révocation des certificats."},
-    {q:"PGP est utilisé principalement pour :", o:["Sécuriser les emails","Compresser des vidéos","Gérer une base de données","Configurer un réseau Wi-Fi"], c:0, e:"PGP chiffre et signe les messages électroniques."},
-    {q:"Une autorité de certification (CA) sert à :", o:["Garantir l'identité associée à un certificat","Générer des mots de passe","Compresser les certificats","Remplacer le protocole SSL"], c:0, e:"La CA valide et signe les certificats pour en garantir la fiabilité."},
-    {q:"IPsec est un protocole de sécurité opérant :", o:["Au niveau de la couche réseau","Au niveau de la couche application uniquement","Au niveau de la couche physique","Au niveau de la base de données"], c:0, e:"IPsec sécurise les communications directement au niveau IP."},
-    {q:"SSH permet :", o:["Une connexion distante sécurisée","Une compression d'image","Un hachage de mot de passe uniquement","Une signature de certificat"], c:0, e:"SSH chiffre les sessions d'administration à distance."},
-    {q:"PPTP et L2TP sont des protocoles utilisés pour :", o:["Créer des VPN","Compresser des fichiers","Générer des certificats","Hacher des mots de passe"], c:0, e:"Ce sont des protocoles historiques de tunnel VPN."},
-    {q:"Un VPN permet :", o:["De créer un tunnel sécurisé sur un réseau public","De compresser les données de l'utilisateur","De remplacer le certificat numérique","De générer une empreinte de hachage"], c:0, e:"Le VPN chiffre le trafic entre l'utilisateur et le réseau distant."},
-    {q:"La sécurisation du Wi-Fi repose notamment sur :", o:["Des protocoles de chiffrement comme WPA","La compression des paquets","Le hachage MD5 uniquement","Les certificats X.509 uniquement"], c:0, e:"WPA et ses versions chiffrent les communications sans fil."},
-    {q:"La sécurisation du Bluetooth repose sur :", o:["Des mécanismes d'authentification et de chiffrement propres au protocole","Un VPN dédié obligatoire","La compression des données audio","Un certificat X.509 systématique"], c:0, e:"Le Bluetooth intègre ses propres mécanismes d'appairage et de chiffrement."},
-    {q:"Une fonction de hachage doit notamment :", o:["Produire une empreinte de taille fixe quel que soit le message","Permettre de retrouver le message original","Compresser fortement les données","Nécessiter une clé privée"], c:0, e:"Quelle que soit la taille du message d'entrée, l'empreinte a une taille fixe."},
-    {q:"Une collision de hachage se produit lorsque :", o:["Deux messages différents produisent la même empreinte","Un message ne peut pas être haché","La clé privée est perdue","Le certificat expire"], c:0, e:"Une bonne fonction de hachage doit rendre les collisions extrêmement improbables."},
-    {q:"Les applications de la cryptographie incluent :", o:["La messagerie sécurisée et l'e-commerce","Uniquement la compression vidéo","Uniquement les jeux vidéo","Uniquement l'affichage web"], c:0, e:"La cryptographie protège de nombreux usages du web et du mobile au quotidien."},
-    {q:"Le rôle principal d'un certificat numérique est de :", o:["Lier une clé publique à une identité vérifiée","Compresser les échanges réseau","Remplacer le mot de passe utilisateur","Accélérer la connexion internet"], c:0, e:"Le certificat garantit qu'une clé publique appartient bien à l'entité déclarée."}
-  ]
-};
+const DATA = {"q1": [{"q": "La compression sans perte permet :", "o": ["Une perte d'information", "Une reconstitution exacte", "Une altération du signal", "Une suppression des données"], "c": 1, "e": "Le fichier décompressé est strictement identique à l'original."}, {"q": "Exemple d'algorithme sans perte :", "o": ["JPEG", "Huffman", "MP3", "MPEG"], "c": 1, "e": "Huffman attribue des codes courts aux symboles fréquents, sans perte d'information."}, {"q": "L'objectif principal de la compression est :", "o": ["Réduire la taille des données", "Augmenter la taille des données", "Chiffrer les données", "Supprimer les données"], "c": 0, "e": "La compression optimise le stockage et la transmission des données."}, {"q": "La compression sans perte est adaptée :", "o": ["Aux textes nécessitant une reconstitution exacte", "Uniquement aux vidéos", "Uniquement à l'audio compressé", "Uniquement aux images JPEG"], "c": 0, "e": "Toute perte serait inacceptable pour du texte ou des données critiques."}, {"q": "La compression avec perte est plutôt utilisée pour :", "o": ["Les données multimédias", "Les fichiers texte", "Les fichiers exécutables", "Les bases de données"], "c": 0, "e": "L'image, l'audio et la vidéo tolèrent une perte imperceptible."}, {"q": "Le taux de compression mesure :", "o": ["Le rapport entre taille compressée et taille originale", "La vitesse de compression", "Le nombre de fichiers compressés", "La qualité de l'image"], "c": 0, "e": "Il exprime dans quelle proportion la taille des données a été réduite."}, {"q": "Le gain de compression exprime :", "o": ["La réduction de taille obtenue", "La perte de qualité", "Le temps de traitement", "Le nombre d'algorithmes utilisés"], "c": 0, "e": "Il quantifie l'espace économisé par rapport à la taille d'origine."}, {"q": "L'algorithme de Shannon-Fano repose sur :", "o": ["Des codes de longueur variable selon la fréquence", "Le chiffrement des données", "La recherche de motifs répétés uniquement", "La transformation en ondelettes"], "c": 0, "e": "Les symboles fréquents reçoivent des codes plus courts que les symboles rares."}, {"q": "L'algorithme de Huffman construit :", "o": ["Un arbre binaire optimal", "Une table de hachage", "Un dictionnaire de motifs uniquement", "Une matrice de quantification"], "c": 0, "e": "Cet arbre permet d'attribuer les codes les plus courts aux symboles les plus fréquents."}, {"q": "Le codage RLE est efficace pour :", "o": ["Les longues suites de valeurs répétées", "Les données totalement aléatoires", "Les vidéos haute définition", "Les fichiers chiffrés"], "c": 0, "e": "RLE remplace une suite répétée par sa valeur et son nombre d'occurrences."}, {"q": "LZ77 repose sur :", "o": ["Une fenêtre glissante recherchant des répétitions", "Un arbre binaire de fréquences", "Une transformée en cosinus discrète", "Un chiffrement par bloc"], "c": 0, "e": "LZ77 remplace les séquences répétées par une référence à leur occurrence précédente."}, {"q": "LZ78 se distingue de LZ77 par :", "o": ["La construction d'un dictionnaire de motifs", "L'utilisation exclusive du texte", "L'absence totale de dictionnaire", "Une compression avec perte"], "c": 0, "e": "LZ78 construit progressivement un dictionnaire au lieu d'utiliser une fenêtre glissante."}, {"q": "LZW est une évolution de :", "o": ["LZ78", "Huffman", "La DCT", "Le RLE"], "c": 0, "e": "LZW optimise le principe du dictionnaire introduit par LZ78."}, {"q": "Le format ZIP utilise principalement :", "o": ["Des algorithmes de compression sans perte", "Des algorithmes avec perte uniquement", "Un chiffrement symétrique obligatoire", "La transformée en ondelettes"], "c": 0, "e": "ZIP repose sur des algorithmes comme DEFLATE, combinant LZ77 et Huffman."}, {"q": "Le format PNG est un format d'image :", "o": ["Compressé sans perte", "Compressé avec perte", "Non compressé", "Réservé à la vidéo"], "c": 0, "e": "PNG conserve toutes les données originales de l'image."}, {"q": "Le format BMP est généralement :", "o": ["Non compressé ou très peu compressé", "Fortement compressé avec perte", "Un format audio", "Un format vidéo"], "c": 0, "e": "BMP stocke les pixels de façon quasi brute, avec peu ou pas de compression."}, {"q": "Le format TIFF peut utiliser :", "o": ["Une compression sans perte comme LZW", "Uniquement une compression avec perte", "Uniquement le format MP3", "Uniquement le format ZIP"], "c": 0, "e": "TIFF prend en charge plusieurs méthodes de compression sans perte, dont LZW."}, {"q": "Un fichier compressé sans perte, décompressé, est :", "o": ["Identique à l'original", "Légèrement différent", "De moins bonne qualité", "Plus volumineux que l'original"], "c": 0, "e": "C'est la définition même de la compression sans perte."}, {"q": "La compression sans perte convient particulièrement :", "o": ["Aux textes/exécutables où toute perte est inacceptable", "Aux flux vidéo HD uniquement", "À l'audio compressé uniquement", "Aux images fortement dégradées"], "c": 0, "e": "Ces types de fichiers exigent une reconstitution parfaitement fidèle."}, {"q": "Le quotient de compression correspond à :", "o": ["Taille originale / taille compressée", "Taille compressée / temps de traitement", "Nombre d'algorithmes combinés", "Qualité visuelle obtenue"], "c": 0, "e": "Il indique combien de fois la taille des données a été réduite."}], "q2": [{"q": "La compression avec perte est :", "o": ["Réversible", "Irréversible", "Symétrique", "Sans redondance"], "c": 1, "e": "Les données éliminées lors de la compression ne peuvent pas être restituées."}, {"q": "La DCT est utilisée dans :", "o": ["JPEG", "PNG", "ZIP", "RAR"], "c": 0, "e": "La transformée en cosinus discrète est au cœur de la compression JPEG."}, {"q": "La compression avec perte élimine :", "o": ["Les données redondantes ou imperceptibles", "Toutes les données de l'image", "Uniquement les métadonnées", "Les données chiffrées"], "c": 0, "e": "Elle supprime ce que l'œil ou l'oreille humaine ne perçoit pas facilement."}, {"q": "Le format MP3 est utilisé pour :", "o": ["La compression audio avec perte", "La compression vidéo", "La compression de texte", "La compression sans perte d'image"], "c": 0, "e": "MP3 réduit la taille des fichiers audio en supprimant des informations peu perceptibles."}, {"q": "Le format MPEG est utilisé pour :", "o": ["La compression vidéo avec perte", "La compression audio sans perte", "La compression de texte", "Le chiffrement de données"], "c": 0, "e": "MPEG est un standard de compression pour la vidéo et l'audio associé."}, {"q": "H.264 est un standard de :", "o": ["Compression vidéo", "Compression audio", "Compression de texte", "Chiffrement"], "c": 0, "e": "H.264 est largement utilisé pour la compression vidéo avec perte."}, {"q": "JPEG2000 utilise principalement :", "o": ["La transformée en ondelettes discrète (DWT)", "La transformée en cosinus discrète (DCT)", "Le codage RLE", "L'algorithme LZW"], "c": 0, "e": "JPEG2000 se distingue de JPEG classique par l'usage de la DWT."}, {"q": "La DWT est utilisée dans :", "o": ["JPEG2000", "JPEG classique", "ZIP", "MP3 uniquement"], "c": 0, "e": "C'est la technique de transformation centrale de JPEG2000."}, {"q": "La quantification scalaire traite :", "o": ["Chaque valeur individuellement", "Des groupes de valeurs ensemble", "Uniquement les couleurs", "Uniquement le son"], "c": 0, "e": "Chaque coefficient est quantifié séparément des autres."}, {"q": "La quantification vectorielle traite :", "o": ["Des groupes de valeurs (vecteurs) ensemble", "Chaque valeur individuellement", "Uniquement le texte", "Uniquement les métadonnées"], "c": 0, "e": "Elle regroupe plusieurs valeurs pour les quantifier collectivement."}, {"q": "Le MSE mesure :", "o": ["L'erreur quadratique moyenne", "Le taux de compression", "La vitesse de traitement", "Le nombre de couleurs utilisées"], "c": 0, "e": "Il quantifie la différence moyenne entre les deux signaux."}, {"q": "Le SNR évalue :", "o": ["Le rapport signal sur bruit", "Le taux de compression", "La taille du fichier", "Le format d'image"], "c": 0, "e": "Il compare la puissance du signal utile à celle du bruit introduit."}, {"q": "Le PSNR est utilisé pour :", "o": ["Évaluer la qualité d'une image après compression", "Mesurer la vitesse de compression", "Chiffrer une image", "Convertir un format audio"], "c": 0, "e": "C'est une mesure très courante de qualité en traitement d'image."}, {"q": "Un PSNR élevé indique généralement :", "o": ["Une meilleure qualité de reconstruction", "Une compression plus rapide", "Un fichier plus volumineux", "Une perte de couleur"], "c": 0, "e": "Plus le PSNR est élevé, plus l'image compressée est proche de l'originale."}, {"q": "Le format WebP a été développé par :", "o": ["Google", "Microsoft", "Adobe", "Apple"], "c": 0, "e": "WebP est un format d'image moderne créé par Google."}, {"q": "Le format WebP est généralement :", "o": ["Plus efficace que JPEG, PNG et GIF", "Moins efficace que le BMP", "Réservé à l'audio", "Un format sans image possible"], "c": 0, "e": "WebP offre un meilleur taux de compression pour une qualité comparable."}, {"q": "La compression avec perte est adaptée :", "o": ["Aux contenus multimédias", "Aux fichiers texte critiques", "Aux bases de données financières", "Aux fichiers exécutables"], "c": 0, "e": "Elle exploite les limites de perception humaine sur l'image et le son."}, {"q": "Une image fortement compressée avec perte peut présenter :", "o": ["Des artefacts visibles", "Une taille plus grande que l'originale", "Une qualité identique à l'originale", "Un chiffrement renforcé"], "c": 0, "e": "Un taux de compression trop élevé dégrade visiblement la qualité."}, {"q": "Le principe de la compression avec perte repose sur :", "o": ["Les limites de perception humaine", "La duplication des données", "Le chiffrement des fichiers", "L'augmentation de la résolution"], "c": 0, "e": "Elle supprime ce que l'humain ne perçoit pas ou peu."}, {"q": "Parmi ces formats, lequel utilise la compression avec perte ?", "o": ["JPEG", "PNG", "ZIP", "TIFF"], "c": 0, "e": "JPEG applique une compression avec perte contrairement à PNG, ZIP ou TIFF classiques."}], "q3": [{"q": "La cryptographie symétrique utilise :", "o": ["Deux clés distinctes", "Une clé partagée", "Une clé publique", "Une clé privée"], "c": 1, "e": "La même clé sert au chiffrement et au déchiffrement."}, {"q": "Exemple de chiffre classique :", "o": ["RSA", "César", "AES", "SHA-256"], "c": 1, "e": "Le chiffre de César est l'un des plus anciens systèmes de chiffrement par décalage."}, {"q": "La confidentialité vise à :", "o": ["Protéger l'information contre un accès non autorisé", "Garantir la disponibilité du service", "Garantir la rapidité du réseau", "Empêcher toute panne"], "c": 0, "e": "C'est l'un des objectifs fondamentaux de la sécurité de l'information."}, {"q": "L'intégrité en cryptographie garantit :", "o": ["Que les données n'ont pas été modifiées", "Que les données sont invisibles", "Que les données sont dupliquées", "Que les données sont compressées"], "c": 0, "e": "Elle assure que l'information reçue correspond exactement à l'information envoyée."}, {"q": "La non-répudiation garantit :", "o": ["Qu'un émetteur ne peut nier avoir envoyé un message", "Que le message est chiffré deux fois", "Que le message est compressé", "Que le message est anonyme"], "c": 0, "e": "Elle empêche l'émetteur de nier être à l'origine d'un message ou d'une action."}, {"q": "La cryptanalyse consiste à :", "o": ["Étudier et casser les systèmes de chiffrement", "Créer des algorithmes de compression", "Concevoir des interfaces sécurisées", "Gérer les certificats numériques"], "c": 0, "e": "C'est la discipline qui analyse la solidité des systèmes cryptographiques."}, {"q": "La stéganographie consiste à :", "o": ["Dissimuler l'existence même d'un message", "Chiffrer un message visible", "Compresser une image", "Signer électroniquement un document"], "c": 0, "e": "Contrairement au chiffrement, elle cache le fait même qu'un message existe."}, {"q": "Le tatouage numérique sert à :", "o": ["Protéger la propriété ou l'authenticité d'un contenu", "Compresser une vidéo", "Chiffrer un mot de passe", "Créer un VPN"], "c": 0, "e": "Il insère une marque discrète permettant d'identifier l'origine d'un contenu."}, {"q": "La cryptographie asymétrique utilise :", "o": ["Une paire de clés publique/privée", "Une seule clé secrète partagée", "Aucune clé", "Une clé de session uniquement"], "c": 0, "e": "Chaque utilisateur dispose d'une clé publique et d'une clé privée associée."}, {"q": "RSA est un algorithme de type :", "o": ["Asymétrique", "Symétrique", "De compression", "De hachage uniquement"], "c": 0, "e": "RSA repose sur une paire de clés publique et privée."}, {"q": "Le principal inconvénient de la cryptographie symétrique est :", "o": ["La difficulté d'échanger la clé de manière sécurisée", "Sa lenteur excessive", "Son incompatibilité avec le chiffrement de fichiers", "L'absence d'algorithmes disponibles"], "c": 0, "e": "Les deux parties doivent partager la même clé secrète sans qu'elle soit interceptée."}, {"q": "Le chiffre de Vigenère est basé sur :", "o": ["Une clé répétée appliquée par décalage", "Une transformée en ondelettes", "Une paire de clés publique/privée", "Un hachage à sens unique"], "c": 0, "e": "Vigenère applique plusieurs décalages de César selon une clé répétée."}, {"q": "Le chiffre de Vernam (One Time Pad) est considéré comme :", "o": ["Théoriquement incassable sous conditions strictes", "Toujours faible face à la cryptanalyse", "Identique au chiffre de César", "Un algorithme de compression"], "c": 0, "e": "Sous ces conditions strictes, il offre une sécurité parfaite démontrée mathématiquement."}, {"q": "Le chiffrement par transposition consiste à :", "o": ["Réorganiser l'ordre des caractères", "Remplacer chaque lettre par une autre", "Compresser le message", "Ajouter une signature numérique"], "c": 0, "e": "Les caractères restent identiques, seul leur ordre change."}, {"q": "AES est un algorithme de chiffrement :", "o": ["Symétrique moderne", "Asymétrique", "De hachage", "De compression"], "c": 0, "e": "AES est un standard de chiffrement symétrique très répandu."}, {"q": "DES a été remplacé progressivement par :", "o": ["AES", "RSA", "MD5", "PGP"], "c": 0, "e": "AES a succédé à DES en offrant un niveau de sécurité supérieur."}, {"q": "Le mode ECB présente l'inconvénient :", "o": ["De chiffrer des blocs identiques de façon identique", "D'être plus lent que le mode CBC", "De ne jamais pouvoir être utilisé", "De nécessiter une clé publique"], "c": 0, "e": "Deux blocs identiques produisent le même bloc chiffré, révélant des motifs."}, {"q": "Le mode CBC améliore la sécurité en :", "o": ["Chaînant chaque bloc chiffré au précédent", "Supprimant le besoin de clé", "Compressant les données avant chiffrement", "Générant une signature électronique"], "c": 0, "e": "Chaque bloc dépend du précédent, évitant la répétition de motifs identiques."}, {"q": "Le mode CTR transforme un chiffrement par bloc en :", "o": ["Chiffrement de flux", "Fonction de hachage", "Algorithme de compression", "Protocole VPN"], "c": 0, "e": "Le mode CTR permet de chiffrer les données comme un flux continu."}, {"q": "La cryptographie quantique est envisagée comme :", "o": ["Une évolution future de la sécurité", "Une méthode de compression avancée", "Un protocole VPN classique", "Une fonction de hachage actuelle"], "c": 0, "e": "Elle exploite les principes de la physique quantique pour renforcer la sécurité future."}], "q4": [{"q": "Une fonction de hachage est :", "o": ["Réversible", "Irréversible", "Symétrique", "Asymétrique"], "c": 1, "e": "Il est impossible de retrouver le message original à partir de l'empreinte générée."}, {"q": "Exemple de protocole de sécurité au niveau transport :", "o": ["SSL/TLS", "IPsec", "PPTP", "L2TP"], "c": 0, "e": "SSL/TLS sécurise les échanges au niveau de la couche transport."}, {"q": "MD5 est un exemple de :", "o": ["Fonction de hachage", "Algorithme de compression", "Protocole VPN", "Certificat numérique"], "c": 0, "e": "MD5 génère une empreinte fixe à partir de données de taille variable."}, {"q": "SHA-256 fait partie de la famille :", "o": ["SHA-2", "SHA-1", "MD5", "AES"], "c": 0, "e": "SHA-256 est l'un des algorithmes de la famille SHA-2."}, {"q": "Une signature électronique permet :", "o": ["De garantir l'authenticité et l'intégrité d'un message", "De compresser un fichier", "De masquer un message", "De créer un VPN"], "c": 0, "e": "Elle prouve l'origine du message et qu'il n'a pas été altéré."}, {"q": "RSA peut être utilisé pour :", "o": ["Le chiffrement et la signature électronique", "Uniquement la compression", "Uniquement le hachage", "Uniquement les VPN"], "c": 0, "e": "RSA sert à la fois au chiffrement asymétrique et à la signature de documents."}, {"q": "Un certificat X.509 contient notamment :", "o": ["La clé publique et l'identité du détenteur", "Le mot de passe de l'utilisateur", "Le code source de l'application", "La clé privée en clair"], "c": 0, "e": "Le certificat associe une identité vérifiée à une clé publique."}, {"q": "La PKI sert à :", "o": ["Gérer les certificats et les clés publiques", "Compresser les fichiers", "Chiffrer le trafic Wi-Fi uniquement", "Remplacer les fonctions de hachage"], "c": 0, "e": "La PKI encadre la création, la distribution et la révocation des certificats."}, {"q": "PGP est utilisé principalement pour :", "o": ["Sécuriser les emails", "Compresser des vidéos", "Gérer une base de données", "Configurer un réseau Wi-Fi"], "c": 0, "e": "PGP chiffre et signe les messages électroniques."}, {"q": "Une autorité de certification (CA) sert à :", "o": ["Garantir l'identité associée à un certificat", "Générer des mots de passe", "Compresser les certificats", "Remplacer le protocole SSL"], "c": 0, "e": "La CA valide et signe les certificats pour en garantir la fiabilité."}, {"q": "IPsec est un protocole de sécurité opérant :", "o": ["Au niveau de la couche réseau", "Au niveau de la couche application uniquement", "Au niveau de la couche physique", "Au niveau de la base de données"], "c": 0, "e": "IPsec sécurise les communications directement au niveau IP."}, {"q": "SSH permet :", "o": ["Une connexion distante sécurisée", "Une compression d'image", "Un hachage de mot de passe uniquement", "Une signature de certificat"], "c": 0, "e": "SSH chiffre les sessions d'administration à distance."}, {"q": "PPTP et L2TP sont utilisés pour :", "o": ["Créer des VPN", "Compresser des fichiers", "Générer des certificats", "Hacher des mots de passe"], "c": 0, "e": "Ce sont des protocoles historiques de tunnel VPN."}, {"q": "Un VPN permet :", "o": ["De créer un tunnel sécurisé sur un réseau public", "De compresser les données de l'utilisateur", "De remplacer le certificat numérique", "De générer une empreinte de hachage"], "c": 0, "e": "Le VPN chiffre le trafic entre l'utilisateur et le réseau distant."}, {"q": "La sécurisation du Wi-Fi repose notamment sur :", "o": ["Des protocoles de chiffrement comme WPA", "La compression des paquets", "Le hachage MD5 uniquement", "Les certificats X.509 uniquement"], "c": 0, "e": "WPA et ses versions chiffrent les communications sans fil."}, {"q": "La sécurisation du Bluetooth repose sur :", "o": ["Des mécanismes propres au protocole", "Un VPN dédié obligatoire", "La compression des données audio", "Un certificat X.509 systématique"], "c": 0, "e": "Le Bluetooth intègre ses propres mécanismes d'appairage et de chiffrement."}, {"q": "Une fonction de hachage doit notamment :", "o": ["Produire une empreinte de taille fixe", "Permettre de retrouver le message original", "Compresser fortement les données", "Nécessiter une clé privée"], "c": 0, "e": "Quelle que soit la taille du message d'entrée, l'empreinte a une taille fixe."}, {"q": "Une collision de hachage se produit lorsque :", "o": ["Deux messages différents produisent la même empreinte", "Un message ne peut pas être haché", "La clé privée est perdue", "Le certificat expire"], "c": 0, "e": "Une bonne fonction de hachage doit rendre les collisions extrêmement improbables."}, {"q": "Les applications de la cryptographie incluent :", "o": ["La messagerie sécurisée et l'e-commerce", "Uniquement la compression vidéo", "Uniquement les jeux vidéo", "Uniquement l'affichage web"], "c": 0, "e": "La cryptographie protège de nombreux usages du web et du mobile au quotidien."}, {"q": "Le rôle principal d'un certificat numérique est de :", "o": ["Lier une clé publique à une identité vérifiée", "Compresser les échanges réseau", "Remplacer le mot de passe utilisateur", "Accélérer la connexion internet"], "c": 0, "e": "Le certificat garantit qu'une clé publique appartient bien à l'entité déclarée."}]};
 
-const LETTERS = ["A","B","C","D"];
+function letter(i){ return ['A','B','C','D'][i]; }
 
-function buildQuiz(key){
-  const sheet = document.querySelector(`.quiz-sheet[data-quiz="${key}"]`);
-  const container = sheet.querySelector('[data-questions]');
-  const scoreEl = sheet.querySelector('[data-score]');
+function initQuiz(key){
+  const card = document.querySelector(`.quiz-card[data-quiz="${key}"]`);
   const items = DATA[key];
-  const state = new Array(items.length).fill(null);
+  const total = items.length;
+  const scorePill = card.querySelector('[data-score]');
+  const fill = card.querySelector('[data-fill]');
+  const label = card.querySelector('[data-label]');
+  const body = card.querySelector('[data-body]');
 
-  function updateScore(){
-    const answered = state.filter(s => s !== null).length;
-    const correct = state.filter((s,i) => s === items[i].c).length;
-    scoreEl.textContent = `${correct} / ${items.length}` + (answered < items.length ? ` (${answered} répondu${answered>1?'es':'e'})` : '');
+  let q = 0, score = 0, answered = false, finished = false;
+
+  function renderQuestion(){
+    label.textContent = (q+1) + ' / ' + total;
+    fill.style.width = (q/total*100) + '%';
+    scorePill.textContent = 'Score : ' + score + '/' + total;
+
+    const item = items[q];
+    answered = false;
+
+    body.innerHTML = `
+      <div class="q-text">${item.q}</div>
+      <div class="options" data-opts></div>
+      <div class="explanation" data-expl><b>Correction —</b> ${item.e}</div>
+      <div class="quiz-nav"><button class="btn" data-next disabled>${q === total-1 ? 'Voir le résultat' : 'Suivant'}</button></div>
+    `;
+
+    const optsWrap = body.querySelector('[data-opts]');
+    item.o.forEach((optText, oi) => {
+      const div = document.createElement('div');
+      div.className = 'opt';
+      div.innerHTML = `<span class="letter">${letter(oi)}</span><span>${optText}</span>`;
+      div.addEventListener('click', () => selectOption(oi, item.c));
+      optsWrap.appendChild(div);
+    });
+
+    body.querySelector('[data-next]').addEventListener('click', nextQuestion);
   }
 
-  function renderCardFactory(optWrap, explEl, qi){
-    return function(){
-      const answer = state[qi];
-      const optionEls = optWrap.querySelectorAll('.opt');
-      optionEls.forEach((el, oi) => {
-        el.classList.add('disabled');
-        if(oi === items[qi].c){ el.classList.add('correct'); }
-        else if(oi === answer){ el.classList.add('incorrect'); }
-        else { el.classList.add('dim'); }
-      });
-      explEl.classList.add('show');
-    };
+  function selectOption(i, correct){
+    if(answered) return;
+    answered = true;
+    const opts = body.querySelectorAll('.opt');
+    opts.forEach((el, idx) => {
+      el.classList.add('disabled');
+      if(idx === correct) el.classList.add('correct');
+      else if(idx === i) el.classList.add('incorrect');
+      else el.classList.add('dim');
+    });
+    if(i === correct){
+      score++;
+      scorePill.textContent = 'Score : ' + score + '/' + total;
+    }
+    body.querySelector('[data-expl]').classList.add('show');
+    body.querySelector('[data-next]').disabled = false;
   }
 
-  function draw(){
-    container.innerHTML = '';
-    items.forEach((item, qi) => {
-      const card = document.createElement('div');
-      card.className = 'q-card';
-      card.innerHTML = `
-        <div class="q-top">
-          <span class="q-index">${String(qi+1).padStart(2,'0')}</span>
-          <span class="q-text">${item.q}</span>
-        </div>
-        <div class="options"></div>
-        <div class="explanation"><b>Correction —</b> ${item.e}</div>
-      `;
-      const optWrap = card.querySelector('.options');
-      const explEl = card.querySelector('.explanation');
-      const render = renderCardFactory(optWrap, explEl, qi);
-      card._render = render;
+  function nextQuestion(){
+    if(q < total - 1){
+      q++;
+      renderQuestion();
+    } else {
+      finished = true;
+      renderResults();
+    }
+  }
 
-      item.o.forEach((optText, oi) => {
-        const opt = document.createElement('div');
-        opt.className = 'opt';
-        opt.innerHTML = `<span class="letter">${LETTERS[oi]}</span><span>${optText}</span>`;
-        opt.addEventListener('click', () => {
-          if(state[qi] !== null) return;
-          state[qi] = oi;
-          render();
-          updateScore();
-        });
-        optWrap.appendChild(opt);
-      });
-
-      container.appendChild(card);
+  function renderResults(){
+    fill.style.width = '100%';
+    label.textContent = total + ' / ' + total;
+    scorePill.textContent = 'Score : ' + score + '/' + total;
+    const ratio = score/total;
+    const msg = ratio >= 0.8 ? "Excellent niveau, prêt(e) pour la suite." : ratio >= 0.5 ? "Bonne base, revois les points manqués." : "Reprends le résumé avant un nouvel essai.";
+    body.innerHTML = `
+      <div class="results">
+        <div class="big-score">${score}<span>/${total}</span></div>
+        <p>${msg}</p>
+        <button class="restart-btn" data-restart>Recommencer cette séquence</button>
+      </div>
+    `;
+    body.querySelector('[data-restart]').addEventListener('click', () => {
+      q = 0; score = 0; finished = false;
+      renderQuestion();
     });
   }
 
-  draw();
-  updateScore();
-
-  sheet.querySelector('[data-action="reveal-all"]').addEventListener('click', () => {
-    items.forEach((item, qi) => {
-      if(state[qi] === null) state[qi] = -1;
-    });
-    Array.from(container.children).forEach(card => card._render());
-    updateScore();
-  });
-
-  sheet.querySelector('[data-action="reset"]').addEventListener('click', () => {
-    for(let i=0;i<state.length;i++) state[i] = null;
-    draw();
-    updateScore();
-  });
+  renderQuestion();
 }
 
-['q1','q2','q3','q4'].forEach(buildQuiz);
+Object.keys(DATA).forEach(initQuiz);
 </script>
 
 </body>
